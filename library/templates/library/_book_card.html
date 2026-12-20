@@ -1,0 +1,26 @@
+<article class="card h-100 shadow-sm" aria-labelledby="book-title-{{ book.pk }}">
+  <div class="card-body d-flex flex-column">
+    <h2 class="card-title h5" id="book-title-{{ book.pk }}">{{ book.title }}</h2>
+    <p class="card-subtitle text-body-secondary mb-2">by {{ book.author }}</p>
+    <p class="small mb-1">ISBN: {{ book.isbn }}</p>
+    <p class="small mb-3">Book ID: {{ book.pk }}</p>
+    {% if book.is_available %}
+      <span class="badge text-bg-success align-self-start mb-3">Available</span>
+    {% else %}
+      <span class="badge text-bg-secondary align-self-start mb-3">Checked out</span>
+    {% endif %}
+    <div class="mt-auto">
+      {% if book.is_available %}
+        <form method="post" action="{% url 'borrow_request' %}">
+          {% csrf_token %}
+          <input type="hidden" name="book_id" value="{{ book.pk }}">
+          <button type="submit" class="btn btn-primary w-100"
+                  aria-label="Request to borrow {{ book.title }}">Request to borrow</button>
+        </form>
+      {% else %}
+        <button type="button" class="btn btn-outline-secondary w-100" disabled aria-disabled="true">
+          Currently unavailable</button>
+      {% endif %}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Borrowing requests{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">{% if user.is_staff %}All borrowing requests{% else %}My borrowing requests{% endif %}</h1>
+<div class="table-responsive">
+<table class="table align-middle">
+  <caption class="visually-hidden">Borrowing requests</caption>
+  <thead><tr><th scope="col">Book</th>{% if user.is_staff %}<th scope="col">Student</th>{% endif %}
+    <th scope="col">Requested</th><th scope="col">Status</th><th scope="col"></th></tr></thead>
+  <tbody>
+  {% for r in records %}
+    <tr><td>{{ r.book.title }}</td>{% if user.is_staff %}<td>{{ r.student.username }}</td>{% endif %}
+      <td>{{ r.request_date|date:"d M Y H:i" }}</td><td>{{ r.get_status_display }}</td>
+      <td><a href="{% url 'record_detail' r.pk %}">Details</a></td></tr>
+  {% empty %}<tr><td colspan="5">No requests yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}
